@@ -477,6 +477,74 @@ const els = {
   chips: [...document.querySelectorAll(".chip")],
 };
 
+const dishImages = {
+  "藤椒冒菜": "tengjiao-maocai",
+  "番茄米线": "tomato-mixian",
+  "酸菜鱼": "suancai-yu",
+  "烤鱼": "kao-yu",
+  "麻辣火锅": "mala-huoguo",
+  "钵钵鸡": "bobo-ji",
+  "回锅肉盖饭": "huiguorou-gaifan",
+  "鱼香肉丝": "yuxiang-rousi",
+  "麻婆豆腐": "mapo-doufu",
+  "水煮肉片": "shuizhu-roupian",
+  "青椒肉丝": "qingjiao-rousi",
+  "番茄炒蛋": "fanqie-chaodan",
+  "鸡胸轻食碗": "jixiong-qingshiwan",
+  "牛肉蔬菜饭": "niurou-shucai-fan",
+  "沙拉轻食": "shala-qingshi",
+  "跷脚牛肉": "qiaojiao-niurou",
+  "酸辣粉": "suanla-fen",
+  "红油抄手": "hongyou-chaoshou",
+  "黄焖鸡": "huangmen-ji",
+  "越南粉": "yuenan-fen",
+  "串串香": "chuanchuan-xiang",
+  "冷锅串串": "lengguo-chuanchuan",
+  "担担面": "dandan-mian",
+  "重庆小面": "chongqing-xiaomian",
+  "肥肠粉": "feichang-fen",
+  "钟水饺": "zhong-shuijiao",
+  "燃面": "ran-mian",
+  "干锅花菜": "ganguo-huacai",
+  "宫保鸡丁": "gongbao-jiding",
+  "辣子鸡": "lazi-ji",
+  "蒜泥白肉": "suanni-bairou",
+  "口水鸡": "koushui-ji",
+  "干煸四季豆": "ganbian-sijidou",
+  "蒜蓉空心菜": "suanrong-kongxincai",
+  "虾仁滑蛋饭": "xiaren-huadan-fan",
+  "卤肉饭": "lurou-fan",
+  "煲仔饭": "baozai-fan",
+  "鸡丝凉面": "jisi-liangmian",
+  "凉皮": "liangpi",
+  "寿司拼盘": "shousi-pinpan",
+  "韩式拌饭": "hanshi-ban-fan",
+  "泰式冬阴功粉": "dongyingong-fen",
+  "日式拉面": "rishi-lamian",
+  "粥底火锅": "zhoudi-huoguo",
+  "潮汕牛肉火锅": "chaoshan-niurou-huoguo",
+  "椰子鸡": "yezi-ji",
+  "菌汤米线": "juntang-mixian",
+  "蒸菜套餐": "zhengcai-taocan",
+  "烤鸡腿饭": "kao-jitui-fan",
+  "虾仁藜麦碗": "xiaren-limai-wan",
+  "关东煮": "guandongzhu",
+  "烧烤小份": "shaokao-xiaofen",
+  "铁板豆腐": "tieban-doufu",
+  "鸭血粉丝汤": "yaxue-fensi-tang",
+  "螺蛳粉": "luosifen",
+  "广式云吞面": "guangshi-yuntun-mian",
+  "砂锅土豆粉": "shaguo-tudoufen",
+  "咸蛋黄拌饭": "xiandanhuang-ban-fan",
+  "烤肉拌饭": "kaorou-ban-fan",
+  "鸡蛋蔬菜卷": "jidan-shucai-juan",
+  "牛肉汤粉": "niurou-tangfen",
+  "鲜虾馄饨": "xianxia-huntun",
+  "椒麻鸡饭": "jiaoma-ji-fan",
+  "泡椒牛肉饭": "paojiao-niurou-fan",
+  "豆花饭": "douhua-fan",
+};
+
 const visualThemes = {
   hotpot: {
     bg: ["#fff1dc", "#ffd2a6"],
@@ -654,6 +722,8 @@ function buildFoodSvg(meal) {
 }
 
 function mealImageUrl(meal) {
+  const imageName = dishImages[meal.name];
+  if (imageName) return `./assets/foods/dishes/${imageName}.jpg`;
   return `./assets/foods/${visualTypeFor(meal)}.jpg`;
 }
 
