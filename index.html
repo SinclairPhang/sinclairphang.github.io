@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4542c" />
+    <title>今天吃什么</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-label="今天吃什么随机决策器">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Tonight Picker</p>
+          <h1>今天吃什么</h1>
+          <p class="subtitle">让今晚少纠结一点</p>
+        </div>
+        <p class="signature">SINCLAIR 为宝宝倾情打造</p>
+      </section>
+
+      <section class="result-card" aria-live="polite">
+        <div class="result-topline">
+          <span>今日推荐</span>
+          <button class="ghost-button" id="rerollButton" type="button">再摇一次</button>
+        </div>
+
+        <div class="food-visual">
+          <img id="mealImage" class="food-image" alt="藤椒冒菜插画" />
+        </div>
+
+        <div class="result-content" id="resultContent">
+          <p class="category" id="category">川味热辣</p>
+          <h2 id="mealName">藤椒冒菜</h2>
+          <p class="detail" id="mealDetail">加一份牛肉 + 宽粉 + 青菜</p>
+        </div>
+
+        <div class="pairing">
+          <span>顺手搭配</span>
+          <div id="pairingList" class="pairing-list">
+            <b>冰粉</b>
+            <b>柠檬茶</b>
+          </div>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="偏好选择">
+        <div class="section-heading">
+          <h2>今天想要</h2>
+          <button class="text-button" id="clearPrefs" type="button">清空</button>
+        </div>
+        <div class="chip-grid">
+          <button class="chip active" data-pref="spicy" type="button">想吃辣</button>
+          <button class="chip" data-pref="light" type="button">清淡一点</button>
+          <button class="chip" data-pref="fit" type="button">减脂友好</button>
+          <button class="chip active" data-pref="drink" type="button">想喝点</button>
+          <button class="chip" data-pref="warm" type="button">热乎一点</button>
+          <button class="chip" data-pref="notHeavy" type="button">别太撑</button>
+        </div>
+      </section>
+
+      <section class="history-card">
+        <div class="section-heading">
+          <h2>最近吃过</h2>
+          <button class="text-button" id="clearHistory" type="button">忘掉</button>
+        </div>
+        <div id="historyList" class="history-list">
+          <span>还没有记录</span>
+        </div>
+      </section>
+
+      <div class="action-bar">
+        <button class="primary-button" id="decideButton" type="button">
+          <span>帮我决定</span>
+        </button>
+      </div>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
